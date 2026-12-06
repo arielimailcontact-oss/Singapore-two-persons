@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Singapore Travel OS 2027</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;
+  --line:#e8e8ed;--blue:#0071e3;--r:22px;--shadow:0 10px 34px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+::selection{background:rgba(0,113,227,.16)}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.07)}
+.topbar-in{max-width:920px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#0071e3,#30b0c7)}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{font-size:13px;color:var(--ink2);transition:color .2s;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);font-weight:500}
+@media(max-width:760px){.nav{display:none}}
+
+/* 底部标签栏 */
+.tabbar{display:none}
+@media(max-width:760px){
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;
+    background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid rgba(0,0,0,.08);padding:7px 2px calc(7px + env(safe-area-inset-bottom));}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink3)}
+  .tab svg{width:22px;height:22px;display:block}
+  .tab.on{color:var(--blue)}
+}
+
+main{padding-bottom:0}
+@media(max-width:760px){main{padding-bottom:86px}}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.page-h{padding:44px 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+h1{font-size:clamp(34px,6.4vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:10px 0 0}
+h2{font-size:24px;letter-spacing:-.025em;font-weight:600;margin:0}
+h3{font-size:19px;letter-spacing:-.015em;font-weight:600;margin:0}
+.small{font-size:12.5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:500}
+.btn.ghost{background:rgba(0,0,0,.05);color:var(--ink)}
+
+/* 日程 */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-size:13px}
+.chip.on{background:var(--ink);color:#fff}
+.chip .dot{width:7px;height:7px;border-radius:50%}
+.chipbar{position:sticky;top:52px;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);margin-bottom:18px}
+
+.day{padding:26px 0 8px;border-top:1px solid var(--line)}
+.day:first-child{border-top:0;padding-top:8px}
+.day-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.day-n{font-size:11.5px;font-weight:600;color:#fff;border-radius:6px;padding:2px 7px;letter-spacing:.03em}
+.day-d{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.day-t{font-size:21px;letter-spacing:-.03em;font-weight:600;margin:0 0 14px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stop{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.stop:last-child{border-bottom:0}
+.stop .im{width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;background:var(--bg2);display:flex;align-items:center;justify-content:center}
+.stop .im img{width:100%;height:100%;object-fit:cover}
+.stop .im .ic{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#7c7c82;background:#ececf1}
+.stop .tx{min-width:0}
+.stop .ti{display:block;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.stop .nm{display:block;font-size:16px;font-weight:500;letter-spacing:-.015em;margin-top:3px}
+@media(hover:hover){.stop:hover{background:#fafafa}}
+
+/* 酒店 */
+.hotel{display:grid;grid-template-columns:260px 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.hotel .th{aspect-ratio:4/3;background:var(--bg2)}
+.hotel .th img{width:100%;height:100%;object-fit:cover}
+.hotel .hb{padding:18px 20px}
+.hotel .hn{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.hotel .hsub{font-size:12px;color:var(--ink3);margin-top:3px}
+.hotel .hp{font-size:15px;font-weight:600;margin:10px 0 6px}
+.hotel .hd{font-size:13px;color:var(--ink2);line-height:1.6}
+.hotel .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini-tag{font-size:11px;background:var(--bg2);color:var(--ink2);border-radius:6px;padding:3px 8px}
+.mini-tag.pick{background:var(--blue);color:#fff}
+@media(max-width:700px){.hotel{grid-template-columns:1fr}.hotel .th{aspect-ratio:16/9}}
+.panel{background:var(--bg2);border-radius:var(--r);padding:22px}
+
+/* 预算 */
+.budget-top{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:22px;align-items:start}
+@media(max-width:820px){.budget-top{grid-template-columns:1fr}}
+.big-num{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.bhead{display:grid;grid-template-columns:1fr 62px 92px 86px 26px;gap:10px;padding:8px 0 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--ink3)}
+.bhead span:nth-child(n+2){text-align:right}
+.brow{display:grid;grid-template-columns:1fr 62px 92px 86px 26px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.brow .bn{display:block;font-size:13.5px;letter-spacing:-.01em}
+.brow .bc{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+.brow input{width:100%;height:32px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:right;padding:0 9px;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.brow input:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.1)}
+.brow .bs{text-align:right;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.brow .del{color:var(--ink3);font-size:16px;text-align:center}
+@media(max-width:640px){
+  .bhead{display:none}
+  .brow{grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;position:relative}
+  .brow > span:first-child{grid-column:1 / -1;padding-right:26px}
+  .brow .bs{display:none}
+  .brow .del{position:absolute;right:0;top:8px}
+}
+.catrow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12px}
+.catrow .cn{width:52px;color:var(--ink2);flex:none}
+.catrow .ctrack{flex:1;height:7px;background:#e8e8ed;border-radius:4px;overflow:hidden;display:block}
+.catrow .cfill{display:block;height:100%;border-radius:4px}
+.catrow .cv{width:82px;text-align:right;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rate-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2);margin-top:14px}
+.rate-row input{width:70px;height:30px;border:1px solid var(--line);border-radius:8px;text-align:right;padding:0 8px;font-size:16px;background:#fff}
+
+/* 指南 */
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 2px;text-align:left}
+.acc-btn .at{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.acc-btn .ai{flex:none;width:18px;height:18px;position:relative}
+.acc-btn .ai:before,.acc-btn .ai:after{content:"";position:absolute;background:var(--ink3);border-radius:2px}
+.acc-btn .ai:before{left:0;top:8px;width:18px;height:1.5px}
+.acc-btn .ai:after{left:8px;top:0;width:1.5px;height:18px;transition:.25s}
+.acc-item.open .ai:after{transform:rotate(90deg);opacity:0}
+.acc-body{display:none;padding:0 2px 20px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.acc-item.open .acc-body{display:block}
+.acc-body b{color:var(--ink);font-weight:600}
+.tips{list-style:none;padding:0;margin:0}
+.tips li{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2);line-height:1.55}
+.tips li:last-child{border-bottom:0}
+.tips li:before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:8px}
+
+/* 页脚 */
+footer{background:var(--bg2);margin-top:44px;padding:40px 0 36px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr}}
+footer .ft{font-size:12px;font-weight:600;margin-bottom:10px}
+footer a.fa{display:block;font-size:12.5px;color:var(--ink2);padding:4px 0}
+footer .fdesc{font-size:12.5px;color:var(--ink3);line-height:1.7;max-width:300px}
+.copy{font-size:11.5px;color:var(--ink3);margin-top:24px;padding-top:16px;border-top:1px solid #e2e2e7}
+.fadein{animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.blist{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:22px}
+.bline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.bline:last-child{border-bottom:0}
+.bline.bh{padding:11px 18px;font-size:12px;color:var(--ink3);background:var(--bg2)}
+.bl-n{min-width:0}
+.bl-v{font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+
+/* 预算编辑器 */
+.budget-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.budget-editor{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.budget-edit-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 92px 34px;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.budget-edit-row:last-child{border-bottom:0}
+.budget-edit-row input,.budget-edit-row select{width:100%;min-width:0;height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 9px;font-size:14px;outline:none}
+.budget-edit-row input:focus,.budget-edit-row select:focus{border-color:rgba(0,113,227,.55);box-shadow:0 0 0 3px rgba(0,113,227,.09)}
+.budget-edit-row .remove{height:34px;border-radius:9px;color:#d33;font-size:20px;background:#fff5f5}
+.sync-note{font-size:12px;color:var(--ink3);margin:10px 0 0;line-height:1.6}
+@media(max-width:600px){.budget-edit-row{grid-template-columns:1fr 1fr;gap:7px;position:relative;padding-right:40px}.budget-edit-row input.name{grid-column:1 / -1}.budget-edit-row input.amount{grid-column:1}.budget-edit-row select{grid-column:2}.budget-edit-row .remove{position:absolute;right:0;top:10px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/itinerary"><span class="brand-dot"></span><span>Singapore Travel OS</span></a>
+    <nav class="nav" id="nav">
+      <a href="#/itinerary" data-p="itinerary">行程</a>
+      <a href="#/budget" data-p="budget">预算</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="tabbar">
+  <a class="tab" href="#/itinerary" data-p="itinerary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>行程</span></a>
+  <a class="tab" href="#/budget" data-p="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M8 15h3"/></svg><span>预算</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* 云端同步配置：完成 Supabase 项目后再填入这两项 */
+const SUPABASE_URL = '在这里填写项目URL';
+const SUPABASE_ANON_KEY = '在这里填写anon公钥';
+const BUDGET_TABLE = 'trip_budget';
+const BUDGET_ROW_ID = 'singapore-2027';
+let supabaseClient = null;
+let cloudReady = false;
+let applyingRemote = false;
+let saveTimer = null;
+
+/* ========== 图片 ========== */
+const IMG = {
+  merdeka:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LwMkbo9WNoIUaQxub2jcWRJEnUe',
+  sentosa:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NyO9bWpPMoVCoMxUlxxcufmcn6e',
+  luge:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SFPRbC8R3o1621x4I9YcnFyRnMc',
+  kl:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ToxlbNRhFoqgJfxIpPQcGpHdn4g',
+  pool:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZleLb9oqEoEmh5xqzsEcFfItnGT',
+  merlion:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CbQkb2CUAoQksrxO2SjccxVDnIf',
+  helix:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SDu9bRUu7oOV2yxnLfxc7aibnBh',
+  mbs:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z3lcbtKqWogLF2xguZAcP4k9nGc',
+  flyer:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YH5Hb3b50ox8ygxNZ2Mcz8IxnZc',
+  gardens:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bf0Xb3dk1oC4WVxeT5XcTrdFnTh',
+  uss:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZBYlbF8gToSVXsxjG9ZcvOkcnbh',
+  police:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MGhhbAiHpouSyAxMHe8cx2e2ngg',
+  clarke:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OcEHbUwZPoumLgxxbr9cS0xdnId',
+  jewel:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WTcxbSqcWo3gHpxT9ZZcJn7inwg'
+};
+
+/* 行程缩略图（已裁成正方形、压缩过，加载快） */
+const B = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
+const TH = {
+  kl: B+'H9nlbIhGPoZ2G7x1QjwcgbCfnTc',
+  merdeka: B+'Vjk6bAx0yoCvUUxGLJ5caXDunsf',
+  pool: B+'GzIobDXvto4t3pxoontcxCminCe',
+  merlion: B+'BxYzbIbJqoaEnMxUa33cr1s8nMp',
+  helix: B+'YsaUb59yZoJqH0x07y6coAfCn8d',
+  mbs: B+'InoabEm18oh60jxrHKfc4137nKh',
+  flyer: B+'IAUybsr7cojKOYxFVKHc0pPxnHf',
+  gardens: B+'T2NXb3fNFoBnkdxhGGgcK6wfnGg',
+  uss: B+'DqfkbwQgkoMBkCxrcRKceLIbnff',
+  luge: B+'EKlNbYkw6oTCTNxj3NUcr11YnOM',
+  sentosa: B+'PBxYbeoJVos692xUWRvcUHTbnZc',
+  police: B+'BJ1DbaPvyoCw6lxawLPcvFdhnBb',
+  clarke: B+'IQMabiJq0o3kU2x1rivcjxmDnab',
+  jewel: B+'OfqWbSJrZoWbCWxzC4AcmDE5nTg'
+};
+
+const TRIP = {start:'2027-01-23', end:'2027-01-27', nights:4, people:2};
+const DAYCOLORS = ['#0071e3','#30b0c7','#ff9f0a','#ff375f','#af52de'];
+
+/* 每一天：时间 + 名称 + 图片（没有配图时用图标块） */
+const DAYS = [
+  {id:1,date:'2027-01-23',wd:'周六',title:'吉隆坡半日中转',stops:[
+    {t:'07:30',n:'吉隆坡国际机场',ic:'✈'},
+    {t:'09:00 – 11:30',n:'国油双峰塔',img:TH.kl},
+    {t:'12:00 – 13:30',n:'独立广场',img:TH.merdeka},
+    {t:'18:20',n:'樟宜机场 T3',ic:'✈'},
+    {t:'20:30',n:'入住滨海湾酒店',img:TH.pool}
+  ]},
+  {id:2,date:'2027-01-24',wd:'周日',title:'滨海湾地标巡礼',stops:[
+    {t:'09:30 – 11:00',n:'鱼尾狮公园',img:TH.merlion},
+    {t:'11:00 – 11:30',n:'螺旋桥',img:TH.helix},
+    {t:'12:00 – 14:00',n:'滨海湾金沙',img:TH.mbs},
+    {t:'14:30 – 15:30',n:'新加坡摩天观景轮',img:TH.flyer},
+    {t:'16:00 – 19:30',n:'滨海湾花园',img:TH.gardens}
+  ]},
+  {id:3,date:'2027-01-25',wd:'周一',title:'环球影城全日',stops:[
+    {t:'10:00 – 17:00',n:'新加坡环球影城',img:TH.uss},
+    {t:'17:30 – 19:00',n:'圣淘沙斜坡滑车',img:TH.luge},
+    {t:'19:00 – 20:30',n:'西罗索海滩',img:TH.sentosa}
+  ]},
+  {id:4,date:'2027-01-26',wd:'周二',title:'城市漫步与河畔',stops:[
+    {t:'12:30 – 13:00',n:'旧禧街警察局',img:TH.police},
+    {t:'13:30 – 19:00',n:'克拉码头',img:TH.clarke}
+  ]},
+  {id:5,date:'2027-01-27',wd:'周三',title:'返程日',stops:[
+    {t:'09:30 – 12:30',n:'市区自由活动',img:TH.pool},
+    {t:'14:00 – 17:30',n:'星耀樟宜',img:TH.jewel}
+  ]}
+];
+
+/* ========== 工具 ========== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const ymd = d => d.slice(5).replace('-','.');
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ========== 行程 ========== */
+function stopRow(s){
+  const media = s.img
+    ? '<img src="'+s.img+'" alt="'+esc(s.n)+'" decoding="async">'
+    : '<span class="ic">'+s.ic+'</span>';
+  return '<div class="stop"><span class="im">'+media+'</span>'
+    +'<span class="tx"><span class="ti">'+s.t+'</span><span class="nm">'+esc(s.n)+'</span></span></div>';
+}
+
+function viewItinerary(){
+  const days = DAYS.map(function(d){
+    return '<section class="day" id="day-'+d.id+'">'
+      +'<div class="day-h"><span class="day-n" style="background:'+DAYCOLORS[d.id-1]+'">D'+d.id+'</span><span class="day-d">'+ymd(d.date)+' '+d.wd+'</span></div>'
+      +'<h2 class="day-t">'+d.title+'</h2>'
+      +'<div class="dcard">'+d.stops.map(stopRow).join('')+'</div>'
+      +'</section>';
+  }).join('');
+
+  return '<div class="wrap">'
+    +'<div class="page-h"><span class="eyebrow">2027.01.23 – 01.27 · 2 人</span><h1>五日行程</h1></div>'
+    +'<div class="chipbar"><div class="chips">'
+      + DAYS.map(function(d){
+          return '<a class="chip" href="#/itinerary/'+d.id+'" data-day="'+d.id+'"><span class="dot" style="background:'+DAYCOLORS[d.id-1]+'"></span>D'+d.id+' '+ymd(d.date)+'</a>';
+        }).join('')
+      +'</div></div>'
+    +'<div class="fadein">'+days+'</div>'
+    + sectionFooter()
+    +'</div>';
+}
+
+/* ========== 预算 ========== */
+/* 2 人合计，单位 S$ */
+let BUDGET = [
+  {name:'往返机票（含吉隆坡段）',cat:'交通',amt:1040},
+  {name:'住宿 4 晚 · 滨海湾',cat:'住宿',amt:1360},
+  {name:'门票（环球影城 / 花园 / 观景台 / 摩天轮 / 滑车）',cat:'门票',amt:438},
+  {name:'餐饮 5 天',cat:'餐饮',amt:550},
+  {name:'市内交通与中转',cat:'交通',amt:180},
+  {name:'购物与伴手礼',cat:'购物',amt:300},
+  {name:'应急备用金',cat:'其他',amt:150}
+];
+const RATE = 5.4;
+const CAT_COLOR = {'交通':'#0071e3','住宿':'#af52de','门票':'#ff9f0a','餐饮':'#34c759','购物':'#ff375f','其他':'#8e8e93'};
+
+function money(n){ return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}); }
+function persistBudgetLocal(){
+  try{ localStorage.setItem('singapore-travel-budget-v1', JSON.stringify(BUDGET)); }catch(e){}
+}
+function loadBudgetLocal(){
+  try{ const saved=localStorage.getItem('singapore-travel-budget-v1'); if(saved){ const parsed=JSON.parse(saved); if(Array.isArray(parsed)) BUDGET=parsed; } }catch(e){}
+}
+function scheduleCloudSave(){
+  persistBudgetLocal();
+  if(!cloudReady || applyingRemote) return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async function(){
+    const result=await supabaseClient.from(BUDGET_TABLE).upsert({id:BUDGET_ROW_ID,items:BUDGET,updated_at:new Date().toISOString()});
+    if(result.error) console.warn('Cloud save failed:',result.error.message);
+  },500);
+}
+async function initCloudBudget(){
+  loadBudgetLocal();
+  if(!window.supabase || SUPABASE_URL.indexOf('https://')!==0 || SUPABASE_ANON_KEY.indexOf('在这里')===0){
+    render(); return;
+  }
+  try{
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data,error}=await supabaseClient.from(BUDGET_TABLE).select('items').eq('id',BUDGET_ROW_ID).maybeSingle();
+    if(error) throw error;
+    if(data && Array.isArray(data.items)){ BUDGET=data.items; persistBudgetLocal(); }
+    else { await supabaseClient.from(BUDGET_TABLE).upsert({id:BUDGET_ROW_ID,items:BUDGET,updated_at:new Date().toISOString()}); }
+    cloudReady=true;
+    supabaseClient.channel('trip-budget-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:BUDGET_TABLE,filter:'id=eq.'+BUDGET_ROW_ID},payload=>{
+      if(Array.isArray(payload.new.items)){
+        applyingRemote=true; BUDGET=payload.new.items; persistBudgetLocal();
+        if(parseHash().seg[0]==='budget') render();
+        applyingRemote=false;
+      }
+    }).subscribe();
+  }catch(e){ console.warn('Cloud sync is not ready:',e.message); }
+  render();
+}
+function viewBudget(){
+  var total = 0;
+  BUDGET.forEach(function(r){ total += Number(r.amt)||0; });
+  var cats = {};
+  BUDGET.forEach(function(r){ cats[r.cat] = (cats[r.cat]||0) + (Number(r.amt)||0); });
+  var bars = Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; }).map(function(c){
+    var pct = total>0 ? cats[c]/total*100 : 0;
+    return '<div class="catrow"><span class="cn">'+esc(c)+'</span>'
+      +'<span class="ctrack"><span class="cfill" style="width:'+pct.toFixed(1)+'%;background:'+(CAT_COLOR[c]||'#8e8e93')+'"></span></span>'
+      +'<span class="cv">'+money(cats[c])+'</span></div>';
+  }).join('');
+  var rows = BUDGET.map(function(r,i){
+    return '<div class="budget-edit-row" data-index="'+i+'">'
+      +'<input class="name" aria-label="项目名称" value="'+esc(r.name)+'" data-field="name" placeholder="项目名称">'
+      +'<input class="amount" aria-label="金额（新币）" type="number" min="0" step="0.01" value="'+Number(r.amt||0)+'" data-field="amt" placeholder="金额">'
+      +'<select aria-label="分类" data-field="cat">'+['交通','住宿','门票','餐饮','购物','其他'].map(c=>'<option '+(r.cat===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'
+      +'<button class="remove" type="button" data-delete="'+i+'" aria-label="删除">×</button>'
+      +'</div>';
+  }).join('');
+  return '<div class="wrap">'
+    +'<div class="page-h"><span class="eyebrow">Budget · 两人合计 · 单位 S$</span><h1>旅行预算</h1></div>'
+    +'<div class="budget-top fadein" style="margin-top:22px">'
+      +'<div class="panel"><div class="small">两人合计</div>'
+        +'<div class="big-num">S$'+money(total)+'</div>'
+        +'<div class="small">约 ¥'+money(total*RATE)+' · 人均 S$'+money(total/TRIP.people)+'</div></div>'
+      +'<div class="panel"><div class="small" style="margin-bottom:10px">分类占比</div><div>'+bars+'</div></div>'
+    +'</div>'
+    +'<div class="budget-actions"><button class="btn" id="add-budget">＋ 添加开支</button><button class="btn ghost" id="reset-budget">恢复初始预算</button></div>'
+    +'<div class="budget-editor fadein">'+rows+'</div>'
+    +'<p class="sync-note" id="sync-status">当前为本机保存模式。完成云端配置后，两个人打开同一网址即可同步修改。</p>'
+    + sectionFooter()
+    +'</div>';
+}
+
+/* ========== 页脚 ========== */
+function sectionFooter(){
+  return '<footer><div class="wrap"><div class="fgrid">'
+    +'<div><div class="ft">Singapore Travel OS 2027</div><div class="fdesc">2027 年 1 月 23–27 日，五天四晚，两人同行。</div></div>'
+    +'<div><div class="ft">行程</div><a class="fa" href="#/itinerary">五日时间轴</a></div>'
+    +'<div><div class="ft">准备</div><a class="fa" href="#/budget">预算</a></div>'
+    +'</div><div class="copy">© 2027 Singapore Travel OS</div></div></footer>';
+}
+
+/* ========== 预算编辑交互 ========== */
+document.addEventListener('input',function(e){
+  const field=e.target.getAttribute('data-field');
+  if(!field) return;
+  const row=e.target.closest('.budget-edit-row'); if(!row) return;
+  const i=Number(row.getAttribute('data-index')); if(!BUDGET[i]) return;
+  BUDGET[i][field]=field==='amt' ? Math.max(0,Number(e.target.value)||0) : e.target.value;
+  scheduleCloudSave();
+});
+document.addEventListener('change',function(e){
+  const field=e.target.getAttribute('data-field'); if(!field) return;
+  const row=e.target.closest('.budget-edit-row'); if(!row) return;
+  const i=Number(row.getAttribute('data-index')); if(!BUDGET[i]) return;
+  BUDGET[i][field]=field==='amt' ? Math.max(0,Number(e.target.value)||0) : e.target.value;
+  scheduleCloudSave(); render();
+});
+document.addEventListener('click',function(e){
+  if(e.target.id==='add-budget'){
+    BUDGET.push({name:'新开支',cat:'其他',amt:0}); scheduleCloudSave(); render();
+    const el=document.querySelector('.budget-edit-row:last-child .name'); if(el){el.focus();el.select();}
+  }
+  if(e.target.id==='reset-budget'){
+    if(confirm('确定恢复为网站最初的预算吗？当前修改会被覆盖。')){
+      BUDGET=[{name:'往返机票（含吉隆坡段）',cat:'交通',amt:1040},{name:'住宿 4 晚 · 滨海湾',cat:'住宿',amt:1360},{name:'门票（环球影城 / 花园 / 观景台 / 摩天轮 / 滑车）',cat:'门票',amt:438},{name:'餐饮 5 天',cat:'餐饮',amt:550},{name:'市内交通与中转',cat:'交通',amt:180},{name:'购物与伴手礼',cat:'购物',amt:300},{name:'应急备用金',cat:'其他',amt:150}];
+      scheduleCloudSave(); render();
+    }
+  }
+  const del=e.target.getAttribute('data-delete');
+  if(del!==null){ BUDGET.splice(Number(del),1); scheduleCloudSave(); render(); }
+});
+
+/* ========== 路由 ========== */
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const seg = h.split('?')[0].split('/').filter(Boolean);
+  return {seg: seg};
+}
+
+let lastHash = '';
+
+function render(){
+  const {seg} = parseHash();
+  let page = seg[0] || 'itinerary';
+  if(page!=='itinerary' && page!=='budget') page='itinerary';
+
+  $$('.nav a, .tab').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-p')===page); });
+
+  const app=$('#app');
+  app.innerHTML = page==='budget' ? viewBudget() : viewItinerary();
+
+  if(page==='itinerary'){
+    const active = seg[1] ? String(seg[1]) : '';
+    $$('.chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-day')===active); });
+  }
+  if(lastHash !== location.hash){
+    if(page==='itinerary' && seg[1]){
+      const el=document.getElementById('day-'+seg[1]);
+      if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+      else window.scrollTo(0,0);
+    }else{
+      window.scrollTo(0,0);
+    }
+  }
+  lastHash = location.hash;
+}
+
+window.addEventListener('hashchange', render);
+if(document.readyState!=='loading') initCloudBudget();
+else document.addEventListener('DOMContentLoaded', initCloudBudget);
+</script>
+</body>
+</html>
