@@ -335,7 +335,7 @@ function viewItinerary(){
       ? '<input class="day-t-input" data-day="'+d.id+'" value="'+esc(d.title)+'" style="font-size:21px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:4px 10px;width:100%;margin:0 0 14px">'
       : '<h2 class="day-t">'+d.title+'</h2>';
     return '<section class="day" id="day-'+d.id+'">'
-      +'<div class="day-h"><span class="day-n" style="background:'+DAYCOLORS[d.id-1]+'">D'+d.id+'</span><span class="day-d">'+ymd(d.date)+' '+d.wd+'</span></div>'
+      +'<div class="day-h"><span class="day-n" style="background:'+DAYCOLORS[d.id-1]+'">D'+d.id+'</span></div>'
       + titleHtml
       +'<div class="dcard">'+stopsHtml+addBtn+'</div>'
       +'</section>';
@@ -345,10 +345,10 @@ function viewItinerary(){
     +(editMode?' <button class="btn ghost" id="reset-days">恢复初始行程</button>':'')+'</div>';
 
   return '<div class="wrap">'
-    +'<div class="page-h"><span class="eyebrow">2027.01.23 – 01.27 · 2 人</span><h1>五日行程</h1>'+editBtn+'</div>'
+    +'<div class="page-h"><span class="eyebrow">五天四晚 · 2 人</span><h1>五日行程</h1>'+editBtn+'</div>'
     +'<div class="chipbar"><div class="chips">'
       + DAYS.map(function(d){
-          return '<a class="chip" href="#/itinerary/'+d.id+'" data-day="'+d.id+'"><span class="dot" style="background:'+DAYCOLORS[d.id-1]+'"></span>D'+d.id+' '+ymd(d.date)+'</a>';
+          return '<a class="chip" href="#/itinerary/'+d.id+'" data-day="'+d.id+'"><span class="dot" style="background:'+DAYCOLORS[d.id-1]+'"></span>D'+d.id+'</a>';
         }).join('')
       +'</div></div>'
     +'<div class="fadein">'+days+'</div>'
@@ -446,7 +446,7 @@ function viewBudget(){
 /* ========== 页脚 ========== */
 function sectionFooter(){
   return '<footer><div class="wrap"><div class="fgrid">'
-    +'<div><div class="ft">Singapore Travel OS 2027</div><div class="fdesc">2027 年 1 月 23–27 日，五天四晚，两人同行。</div></div>'
+    +'<div><div class="ft">Singapore Travel OS 2027</div><div class="fdesc">五天四晚，两人同行。</div></div>'
     +'<div><div class="ft">行程</div><a class="fa" href="#/itinerary">五日时间轴</a></div>'
     +'<div><div class="ft">准备</div><a class="fa" href="#/budget">预算</a></div>'
     +'</div><div class="copy">© 2027 Singapore Travel OS</div></div></footer>';
